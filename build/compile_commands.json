@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/chris/Project/build/src/main",
+  "command": "/usr/bin/c++  -I/home/chris/Project/src -Wno-error=unused-result -Werror=return-type  -std=c++11 -O0 -g -pipe -Wall -Werror -Wno-unused-variable -lrt -pthread -fno-strict-aliasing -Wno-error=shadow -Wno-sign-compare -g -o CMakeFiles/tmms.dir/main.cpp.o -c /home/chris/Project/src/main/main.cpp",
+  "file": "/home/chris/Project/src/main/main.cpp",
+  "output": "src/main/CMakeFiles/tmms.dir/main.cpp.o"
+}
+]

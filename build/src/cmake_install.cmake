@@ -1,4 +1,4 @@
-# Install script for directory: /home/chris/Project/src
+# Install script for directory: /home/orangepi/Code/C++/DI32_Stream_Media/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "Debug")
+    set(CMAKE_INSTALL_CONFIG_NAME "")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()
@@ -44,7 +44,8 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/chris/Project/build/src/main/cmake_install.cmake")
+  include("/home/orangepi/Code/C++/DI32_Stream_Media/build/src/base/cmake_install.cmake")
+  include("/home/orangepi/Code/C++/DI32_Stream_Media/build/src/main/cmake_install.cmake")
 
 endif()
 

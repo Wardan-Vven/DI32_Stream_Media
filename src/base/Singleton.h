@@ -1,6 +1,9 @@
 #pragma once
-#include<pthread>
-namespace ttms
+#include "Singleton.h"
+#include "Noncopyable.h"
+#include<string>
+#include<pthread.h>
+namespace tmms
 {
     namespace base
     {
@@ -8,13 +11,13 @@ namespace ttms
         class Singleton:public Noncopyable
         {
             public:
-                Singleton()=delete;
-                ~Singleton()=delete;
                 static T*& Instance()
                 {
                     pthread_once(&pone_,&Singleton::init);
                     return value_;
                 }
+                Singleton()=default;
+                ~Singleton()=default;
             private:
                 static void init()
                  {

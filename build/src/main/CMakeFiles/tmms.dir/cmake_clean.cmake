@@ -1,8 +1,8 @@
 file(REMOVE_RECURSE
+  "../../../bin/tmms"
+  "../../../bin/tmms.pdb"
   "CMakeFiles/tmms.dir/main.cpp.o"
   "CMakeFiles/tmms.dir/main.cpp.o.d"
-  "tmms"
-  "tmms.pdb"
 )
 
 # Per-language clean rules from dependency scanning.

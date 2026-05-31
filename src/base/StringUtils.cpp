@@ -1,5 +1,6 @@
-#include"StringUtils"
-static bool Startswith(const string &s,const string &sub)
+#include"StringUtils.h"
+#include<string>
+bool Startswith(const std::string &s,const std::string &sub)
 {
     if(sub.empty())
     {
@@ -15,7 +16,7 @@ static bool Startswith(const string &s,const string &sub)
         return false;
     return s.compare(0,slen,sub);
 }
-static bool Endswith(const string &s,const string &sub)
+bool Endswith(const std::string &s,const std::string &sub)
 {
     if(sub.empty())
     {
@@ -31,7 +32,7 @@ static bool Endswith(const string &s,const string &sub)
         return false;
     return s.compare(len-slen,slen,sub);
 }
-static std::string FliePath(const std::string &path)//获取文件的目录
+std::string FliePath(const std::string &path)//获取文件的目录
 {
     auto pos=path.find_last_of("/\\");
     if(pos!=std::string::npos)
@@ -40,10 +41,10 @@ static std::string FliePath(const std::string &path)//获取文件的目录
     }
     else
     {
-        return "./"
+        return "./";
     }
 }
-static std::string FileNameExt(const std::string &path)//获取文件名加文件后缀
+std::string FileNameExt(const std::string &path)//获取文件名加文件后缀
 {
      auto pos=path.find_last_of("/\\");
     if(pos!=std::string::npos)
@@ -55,7 +56,7 @@ static std::string FileNameExt(const std::string &path)//获取文件名加文�
     }
     return path;
 }
-static std::string FileName(const std::string &path)
+std::string FileName(const std::string &path)
 {
     std::string file_name=FileNameExt(path);
     auto pos=file_name.find_last_of(".");
@@ -68,7 +69,7 @@ static std::string FileName(const std::string &path)
     }
     return file_name;
 }
-static std::string Extension(const std::string &path)
+std::string Extension(const std::string &path)
 {
      std::string file_name=FileNameExt(path);
     auto pos=file_name.find_last_of(".");
@@ -81,7 +82,7 @@ static std::string Extension(const std::string &path)
     }
     return std::string();
 }
-static std::vector<std::string> SplitString(const std::string &s,const std::string &delimiter)
+std::vector<std::string> SplitString(const std::string &s,const std::string &delimiter)
 {
     if(delimiter.empty())
     {
@@ -90,17 +91,17 @@ static std::vector<std::string> SplitString(const std::string &s,const std::stri
     std::vector<std::string> result;
     size_t last=0;
     size_t next=0;
-    while(next=s.find(delimiter,last)!=std::string::npos)
+    while((next=s.find(delimiter,last))!=std::string::npos)
     {
         if(next>last)
         {
-            result.emplace(s.substr(last,next-last));
+            result.push_back(s.substr(last,next-last));
         }
         last=next+delimiter.size();
     }
     if(last<s.size())
     {
-        result.emplace(s.substr(last,std::string:;npos));
+        result.push_back(s.substr(last,std::string::npos));
     }
     return result;
 }

@@ -1,1 +1,0 @@
-/usr/bin/aarch64-linux-gnu-g++ -Wno-error=unused-result -Werror=return-type  -std=c++11 -O0 -g -pipe -Wall -Werror -Wno-unused-variable -lrt -pthread -fno-strict-aliasing -Wno-error=shadow -Wno-sign-compare -g CMakeFiles/tmms.dir/TestTask.cpp.o CMakeFiles/tmms.dir/main.cpp.o -o ../../../bin/tmms  ../base/libbase.a 

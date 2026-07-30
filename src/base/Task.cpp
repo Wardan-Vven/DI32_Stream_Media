@@ -1,12 +1,13 @@
-#include
+#include "TTime.h"
+#include "Task.h"
 using namespace tmms::base;
  Task::Task(const TaskCallback &cb,int64_t interval)
- :interval(interval),when_(TTime::NowMS()+interval)
+ :interval_(interval),when_(TTime::NowMS()+interval),cb_(cb)
  {
 
  }
  Task::Task(const TaskCallback &&cb,int64_t interval)
- :interval(interval),when_(TTime::NowMS()+interval),cb_(std::move(cb))
+ :interval_(interval),when_(TTime::NowMS()+interval),cb_(std::move(cb))
  {
 
  }
@@ -14,10 +15,10 @@ using namespace tmms::base;
  {
     if(cb_)
     {
-        cb_();
+        cb_(shared_from_this());
     }
  }
  void Task::Restart()
  {
-
+    when_=interval_+TTime::NowMS(); 
  }

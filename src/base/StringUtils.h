@@ -10,7 +10,7 @@ namespace tmms
             public:
                 static bool Startswith(const std::string &s,const std::string &sub);
                 static bool Endswith(const std::string &s,const std::string &sub);
-                static std::string FliePath(const std::string &path);//获取文件的目录
+                static std::string FilePath(const std::string &path);//获取文件的目录
                 static std::string FileNameExt(const std::string &path);//获取文件名加文件后缀
                 static std::string FileName(const std::string &path);
                 static std::string Extension(const std::string &path);

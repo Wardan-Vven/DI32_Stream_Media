@@ -130,6 +130,30 @@ tmms/fast:
 	cd /home/orangepi/Code/C++/DI32_Stream_Media/build && $(MAKE) $(MAKESILENT) -f src/main/CMakeFiles/tmms.dir/build.make src/main/CMakeFiles/tmms.dir/build
 .PHONY : tmms/fast
 
+TestTask.o: TestTask.cpp.o
+.PHONY : TestTask.o
+
+# target to build an object file
+TestTask.cpp.o:
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build && $(MAKE) $(MAKESILENT) -f src/main/CMakeFiles/tmms.dir/build.make src/main/CMakeFiles/tmms.dir/TestTask.cpp.o
+.PHONY : TestTask.cpp.o
+
+TestTask.i: TestTask.cpp.i
+.PHONY : TestTask.i
+
+# target to preprocess a source file
+TestTask.cpp.i:
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build && $(MAKE) $(MAKESILENT) -f src/main/CMakeFiles/tmms.dir/build.make src/main/CMakeFiles/tmms.dir/TestTask.cpp.i
+.PHONY : TestTask.cpp.i
+
+TestTask.s: TestTask.cpp.s
+.PHONY : TestTask.s
+
+# target to generate assembly for a file
+TestTask.cpp.s:
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build && $(MAKE) $(MAKESILENT) -f src/main/CMakeFiles/tmms.dir/build.make src/main/CMakeFiles/tmms.dir/TestTask.cpp.s
+.PHONY : TestTask.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -163,6 +187,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... tmms"
+	@echo "... TestTask.o"
+	@echo "... TestTask.i"
+	@echo "... TestTask.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"

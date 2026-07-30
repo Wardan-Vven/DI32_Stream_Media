@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/orangepi/Code/C++/DI32_Stream_Media/src/main/TestTask.cpp" "src/main/CMakeFiles/tmms.dir/TestTask.cpp.o" "gcc" "src/main/CMakeFiles/tmms.dir/TestTask.cpp.o.d"
   "/home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp" "src/main/CMakeFiles/tmms.dir/main.cpp.o" "gcc" "src/main/CMakeFiles/tmms.dir/main.cpp.o.d"
   )
 

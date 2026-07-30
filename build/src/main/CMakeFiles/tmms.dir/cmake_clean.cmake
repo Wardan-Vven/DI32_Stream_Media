@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "../../../bin/tmms"
   "../../../bin/tmms.pdb"
+  "CMakeFiles/tmms.dir/TestTask.cpp.o"
+  "CMakeFiles/tmms.dir/TestTask.cpp.o.d"
   "CMakeFiles/tmms.dir/main.cpp.o"
   "CMakeFiles/tmms.dir/main.cpp.o.d"
 )

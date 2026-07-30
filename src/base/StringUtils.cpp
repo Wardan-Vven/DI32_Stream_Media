@@ -1,6 +1,7 @@
 #include"StringUtils.h"
 #include<string>
-bool Startswith(const std::string &s,const std::string &sub)
+using namespace tmms::base;
+bool StringUtils::Startswith(const std::string &s,const std::string &sub)
 {
     if(sub.empty())
     {
@@ -16,7 +17,7 @@ bool Startswith(const std::string &s,const std::string &sub)
         return false;
     return s.compare(0,slen,sub);
 }
-bool Endswith(const std::string &s,const std::string &sub)
+bool  StringUtils::Endswith(const std::string &s,const std::string &sub)
 {
     if(sub.empty())
     {
@@ -32,7 +33,7 @@ bool Endswith(const std::string &s,const std::string &sub)
         return false;
     return s.compare(len-slen,slen,sub);
 }
-std::string FliePath(const std::string &path)//获取文件的目录
+std::string  StringUtils::FilePath(const std::string &path)//获取文件的目录
 {
     auto pos=path.find_last_of("/\\");
     if(pos!=std::string::npos)
@@ -44,7 +45,7 @@ std::string FliePath(const std::string &path)//获取文件的目录
         return "./";
     }
 }
-std::string FileNameExt(const std::string &path)//获取文件名加文件后缀
+std::string  StringUtils::FileNameExt(const std::string &path)//获取文件名加文件后缀
 {
      auto pos=path.find_last_of("/\\");
     if(pos!=std::string::npos)
@@ -56,7 +57,7 @@ std::string FileNameExt(const std::string &path)//获取文件名加文件后缀
     }
     return path;
 }
-std::string FileName(const std::string &path)
+std::string  StringUtils::FileName(const std::string &path)
 {
     std::string file_name=FileNameExt(path);
     auto pos=file_name.find_last_of(".");
@@ -69,7 +70,7 @@ std::string FileName(const std::string &path)
     }
     return file_name;
 }
-std::string Extension(const std::string &path)
+std::string  StringUtils::Extension(const std::string &path)
 {
      std::string file_name=FileNameExt(path);
     auto pos=file_name.find_last_of(".");
@@ -82,7 +83,7 @@ std::string Extension(const std::string &path)
     }
     return std::string();
 }
-std::vector<std::string> SplitString(const std::string &s,const std::string &delimiter)
+std::vector<std::string>  StringUtils::SplitString(const std::string &s,const std::string &delimiter)
 {
     if(delimiter.empty())
     {

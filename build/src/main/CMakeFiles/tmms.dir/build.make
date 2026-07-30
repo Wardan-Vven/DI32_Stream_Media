@@ -69,32 +69,48 @@ include src/main/CMakeFiles/tmms.dir/progress.make
 # Include the compile flags for this target's objects.
 include src/main/CMakeFiles/tmms.dir/flags.make
 
+src/main/CMakeFiles/tmms.dir/TestTask.cpp.o: src/main/CMakeFiles/tmms.dir/flags.make
+src/main/CMakeFiles/tmms.dir/TestTask.cpp.o: ../src/main/TestTask.cpp
+src/main/CMakeFiles/tmms.dir/TestTask.cpp.o: src/main/CMakeFiles/tmms.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/orangepi/Code/C++/DI32_Stream_Media/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object src/main/CMakeFiles/tmms.dir/TestTask.cpp.o"
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/main/CMakeFiles/tmms.dir/TestTask.cpp.o -MF CMakeFiles/tmms.dir/TestTask.cpp.o.d -o CMakeFiles/tmms.dir/TestTask.cpp.o -c /home/orangepi/Code/C++/DI32_Stream_Media/src/main/TestTask.cpp
+
+src/main/CMakeFiles/tmms.dir/TestTask.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/tmms.dir/TestTask.cpp.i"
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/orangepi/Code/C++/DI32_Stream_Media/src/main/TestTask.cpp > CMakeFiles/tmms.dir/TestTask.cpp.i
+
+src/main/CMakeFiles/tmms.dir/TestTask.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/tmms.dir/TestTask.cpp.s"
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/orangepi/Code/C++/DI32_Stream_Media/src/main/TestTask.cpp -o CMakeFiles/tmms.dir/TestTask.cpp.s
+
 src/main/CMakeFiles/tmms.dir/main.cpp.o: src/main/CMakeFiles/tmms.dir/flags.make
 src/main/CMakeFiles/tmms.dir/main.cpp.o: ../src/main/main.cpp
 src/main/CMakeFiles/tmms.dir/main.cpp.o: src/main/CMakeFiles/tmms.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/orangepi/Code/C++/DI32_Stream_Media/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object src/main/CMakeFiles/tmms.dir/main.cpp.o"
-	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/main/CMakeFiles/tmms.dir/main.cpp.o -MF CMakeFiles/tmms.dir/main.cpp.o.d -o CMakeFiles/tmms.dir/main.cpp.o -c /home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/orangepi/Code/C++/DI32_Stream_Media/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object src/main/CMakeFiles/tmms.dir/main.cpp.o"
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/main/CMakeFiles/tmms.dir/main.cpp.o -MF CMakeFiles/tmms.dir/main.cpp.o.d -o CMakeFiles/tmms.dir/main.cpp.o -c /home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp
 
 src/main/CMakeFiles/tmms.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/tmms.dir/main.cpp.i"
-	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp > CMakeFiles/tmms.dir/main.cpp.i
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp > CMakeFiles/tmms.dir/main.cpp.i
 
 src/main/CMakeFiles/tmms.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/tmms.dir/main.cpp.s"
-	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp -o CMakeFiles/tmms.dir/main.cpp.s
+	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/orangepi/Code/C++/DI32_Stream_Media/src/main/main.cpp -o CMakeFiles/tmms.dir/main.cpp.s
 
 # Object files for target tmms
 tmms_OBJECTS = \
+"CMakeFiles/tmms.dir/TestTask.cpp.o" \
 "CMakeFiles/tmms.dir/main.cpp.o"
 
 # External object files for target tmms
 tmms_EXTERNAL_OBJECTS =
 
+../bin/tmms: src/main/CMakeFiles/tmms.dir/TestTask.cpp.o
 ../bin/tmms: src/main/CMakeFiles/tmms.dir/main.cpp.o
 ../bin/tmms: src/main/CMakeFiles/tmms.dir/build.make
 ../bin/tmms: src/base/libbase.a
 ../bin/tmms: src/main/CMakeFiles/tmms.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/orangepi/Code/C++/DI32_Stream_Media/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable ../../../bin/tmms"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/orangepi/Code/C++/DI32_Stream_Media/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable ../../../bin/tmms"
 	cd /home/orangepi/Code/C++/DI32_Stream_Media/build/src/main && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tmms.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

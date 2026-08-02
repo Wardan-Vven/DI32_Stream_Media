@@ -15,6 +15,7 @@ include_directories(${PROJECT_SOURCE_DIR}/lib/jsoncpp/include/)
 link_directories(${PROJECT_SOURCE_DIR}/lib/jsoncpp/lib64/)
 link_directories(${PROJECT_SOURCE_DIR}/lib/jsoncpp/lib/)
 
+
 if (CMAKE_BUILD_TYPE STREQUAL Debug)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -O0 -g -pipe -Wall -Werror -Wno-unused-variable -lrt -pthread")
 elseif (NOT CMAKE_BUILD_TYPE STREQUAL Debug)
@@ -29,5 +30,6 @@ set(CMAKE_CXX_FLAGS "-Wno-error=unused-result -Werror=return-type ${CMAKE_CXX_FL
 endif()
 include_directories(src)
 add_subdirectory(src)
+
 
 

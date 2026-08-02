@@ -2,6 +2,7 @@
 #include"TTime.h"
 #include"Logger.h"
 #include<string.h>
+#include<iostream>
 #include<unistd.h>
 #include<sys/syscall.h>
 namespace tmms::base{Logger *g_logger=nullptr;};
@@ -43,7 +44,15 @@ LogStream::LogStream(Logger *logger,const char *file,int line,LogLevel L,const c
 LogStream::~LogStream()
 {
     stream_<<"\n";
-    logger_->Write(stream_.str());
+    if(logger_)
+    {
+        logger_->Write(stream_.str());
+      
+    }
+    else
+    {
+       std::cout<<stream_.str();
+    }
 }
 
 

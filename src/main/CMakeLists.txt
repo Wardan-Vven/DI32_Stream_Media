@@ -1,5 +1,5 @@
 aux_source_directory(. SRCS)
 add_executable(tmms ${SRCS})
 add_dependencies(base jsoncpp)
-target_link_libraries(tmms base jsoncpp_static)
+target_link_libraries(tmms base jsoncpp.a)
 set_target_properties(tmms PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin")

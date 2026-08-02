@@ -15,7 +15,7 @@ using namespace tmms::base;
  {
     if(cb_)
     {
-        cb_(shared_from_this());
+        cb_(shared_from_this());   //当在外部创建匿名函数表达式的时候就会传入自身做参数
     }
  }
  void Task::Restart()

@@ -1,0 +1,21 @@
+Determining if the function memset_s exists failed with the following output:
+Change Dir: /home/orangepi/Code/C++/DI32_Stream_Media/third_party/jsoncpp-build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_4ba3b/fast && gmake[3]: Entering directory '/home/orangepi/Code/C++/DI32_Stream_Media/third_party/jsoncpp-build/CMakeFiles/CMakeTmp'
+/usr/bin/gmake  -f CMakeFiles/cmTC_4ba3b.dir/build.make CMakeFiles/cmTC_4ba3b.dir/build
+gmake[4]: Entering directory '/home/orangepi/Code/C++/DI32_Stream_Media/third_party/jsoncpp-build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_4ba3b.dir/CheckFunctionExists.cxx.o
+/usr/bin/c++   -DCHECK_FUNCTION_EXISTS=memset_s -o CMakeFiles/cmTC_4ba3b.dir/CheckFunctionExists.cxx.o -c /home/orangepi/Code/C++/DI32_Stream_Media/third_party/jsoncpp-build/CMakeFiles/CheckFunctionExists/CheckFunctionExists.cxx
+Linking CXX executable cmTC_4ba3b
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4ba3b.dir/link.txt --verbose=1
+/usr/bin/c++  -DCHECK_FUNCTION_EXISTS=memset_s CMakeFiles/cmTC_4ba3b.dir/CheckFunctionExists.cxx.o -o cmTC_4ba3b 
+/usr/bin/ld: CMakeFiles/cmTC_4ba3b.dir/CheckFunctionExists.cxx.o: in function `main':
+CheckFunctionExists.cxx:(.text+0x10): undefined reference to `memset_s'
+collect2: error: ld returned 1 exit status
+gmake[4]: *** [CMakeFiles/cmTC_4ba3b.dir/build.make:99: cmTC_4ba3b] Error 1
+gmake[4]: Leaving directory '/home/orangepi/Code/C++/DI32_Stream_Media/third_party/jsoncpp-build/CMakeFiles/CMakeTmp'
+gmake[3]: *** [Makefile:127: cmTC_4ba3b/fast] Error 2
+gmake[3]: Leaving directory '/home/orangepi/Code/C++/DI32_Stream_Media/third_party/jsoncpp-build/CMakeFiles/CMakeTmp'
+
+
+

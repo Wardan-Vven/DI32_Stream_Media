@@ -38,7 +38,7 @@ std::string  StringUtils::FilePath(const std::string &path)//获取文件的目�
     auto pos=path.find_last_of("/\\");
     if(pos!=std::string::npos)
     {
-        return path.substr(0,pos);
+        return path.substr(0,pos+1);
     }
     else
     {

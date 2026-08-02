@@ -24,6 +24,7 @@ void FileMgr::OnCheck()
         last_minute_=minute;
         last_year_=year;
         last_month_=month;
+        return;
     }
     if(last_day_!=day)
         day_change=true;
@@ -51,6 +52,7 @@ void FileMgr::OnCheck()
      }
      last_day_=day;
      last_hour_=hour;
+     last_minute_=minute;
      last_year_=year;
      last_month_=month;   
 }

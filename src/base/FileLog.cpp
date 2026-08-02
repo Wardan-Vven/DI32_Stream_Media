@@ -46,6 +46,7 @@ void tmms::base::FileLog::Rotate(const std::string &file)
     if(fd<0)
     {
           std::cerr << "Open failed after rotate: "<< std::endl;
+          return;
     }
     if(fd!=fd_)
     {

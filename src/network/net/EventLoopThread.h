@@ -21,6 +21,7 @@ namespace tmms
                 void Run();
                 
                 EventLoop* Loop()const;
+                std::thread &thread();
             private:
                 void StartLoop();
                 EventLoop *loop_{nullptr};
@@ -29,7 +30,7 @@ namespace tmms
                 std::mutex lock_;
                 std::condition_variable condition_;
                 std::once_flag once_;
-                std::promise<int> promise_loop;
-        }
+                std::promise<int> promise_loop_;
+        };
     }
 }

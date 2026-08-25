@@ -24,14 +24,34 @@ EventLoopThread::~EventLoopThread()
 
 void EventLoopThread::Run()
 {
-
+ std::call_once(once_,[this]()
+{
+    {
+    std::lock_guard<std::mutex> lk(lock_);
+    running_=true;
+    condition_.notify_all();
+    }
+    auto f=promise_loop_.get_future();
+    f.get();
+});
 }
 
 EventLoop* EventLoopThread::Loop()const
 {
-
+    return loop_;
 }
 void EventLoopThread::StartLoop()
 {
+    EventLoop loop;
+    std::unique_lock<std::mutex> lk(lock_);
+    condition_.wait(lk,[this](){return running_;});
+    promise_loop_.set_value(1);
+    loop_=&loop;
+    loop.Loop();
+    loop_=nullptr;
+}
 
+std::thread& EventLoopThread::thread()
+{
+    return thread_;
 }

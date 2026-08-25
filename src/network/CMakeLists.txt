@@ -1,0 +1,13 @@
+add_library(network SHARED
+    net/Event.cpp
+    net/EventLoop.cpp
+    net/EventLoopThread.cpp
+    net/PipeEvent.cpp
+    net/EventLoopThreadPool.cpp
+    net/TimingWheel.cpp
+)
+target_include_directories(network 
+    PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR})  
+set_target_properties(base PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(network PUBLIC base)

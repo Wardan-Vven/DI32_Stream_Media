@@ -1,5 +1,7 @@
 #include"EventLoop.h"
-#include"base/Network.h"
+#include"network/base/Network.h"
+#include"base/TTime.h"
+
 
 #include<cstring>
 #include<fcntl.h>
@@ -28,18 +30,16 @@ EventLoop::~EventLoop()
 void EventLoop::Loop()
 {
     looping_=true;
+    int64_t timeout=1000;
     while (looping_)
     {
         ::memset(&epoll_events_[0],0x00,sizeof(struct epoll_event)*epoll_events_.size());
         auto ret=epoll_wait(epoll_fd_,
             (struct epoll_event*)&epoll_events_[0],
             static_cast<int>(epoll_events_.size()),
-            -1);
-        if(ret==epoll_events_.size())
-        {
-            epoll_events_.resize(epoll_events_.size()*2);
-        }
-        else if(ret>0)
+            1000);
+       
+        if(ret>=0)
         {
             for(int i=0;i<ret;i++)
             {
@@ -74,10 +74,13 @@ void EventLoop::Loop()
                     event->OnWrite();
                 }
             }
-        }
-        else if(ret==0)
-        {
-
+             if(ret==epoll_events_.size())
+            {
+            epoll_events_.resize(epoll_events_.size()*2);
+            }
+            RunFunction();
+            int64_t now=base::TTime::NowMS();
+            wheel_.OnTimer(now);
         }
         else if(ret<0)
         {
@@ -169,4 +172,139 @@ bool  EventLoop::EnableEventReading(const EventPtr &event,bool enable)
     ev.data.fd=event->fd_;
     epoll_ctl(epoll_fd_,EPOLL_CTL_MOD,event->fd_,&ev);
     return true;
+}
+
+
+void EventLoop::AsserInLoopThread()
+{
+    if(!IsInLoopThread())
+    {
+        NETWORK_ERROR<<"It isforbidden to run loop on other thread!!!";
+        exit(-1);
+    }
+}
+
+bool EventLoop::IsInLoopThread()const
+{
+    return t_local_eventloop==this;
+}
+void EventLoop::RunInLoop(const Func &f)
+{
+    if(IsInLoopThread())
+    {
+        f();
+    }
+    else
+    {
+        std::lock_guard<std::mutex> lk(lock_);
+        functions_.push(f);
+        WakeUp();
+    }
+    
+}
+void EventLoop::RunInLoop(Func &&f)
+{
+    if(IsInLoopThread())
+    {
+        f();
+    }
+    else
+    {
+        std::lock_guard<std::mutex> lk(lock_);
+        functions_.push(std::move(f));
+        WakeUp();
+    }
+    
+}
+void EventLoop::RunFunction()
+{
+   std::lock_guard<std::mutex> lk(lock_);
+   while ((!functions_.empty()))
+   {
+     auto &f=functions_.front();
+     f();
+     functions_.pop();
+   }
+   
+}
+void EventLoop::WakeUp()
+{
+    if(!pipe_event_)
+    {
+        pipe_event_=std::make_shared<PipeEvent>(this);
+        AddEvent(pipe_event_);
+    }
+    int64_t tmp1=1;
+    pipe_event_->Write((const char*)&tmp1,sizeof(tmp1));
+}
+
+void EventLoop::InsertEntry(uint32_t delay,EntryPtr entryPtr)
+{
+    if(IsInLoopThread())
+    {
+        wheel_.InsertEntry(delay,entryPtr);
+    }
+    else
+    {
+        RunInLoop([this,delay,entryPtr]()
+    {
+        wheel_.InsertEntry(delay,entryPtr);
+    });
+    }
+}
+void EventLoop::RunAfter(double delay,const Func& cb)
+{
+    if(IsInLoopThread())
+    {
+        wheel_.RunAfter(delay,cb);
+    }
+    else
+    {
+        RunInLoop([this,delay,cb]()
+    {
+        wheel_.RunAfter(delay,cb);
+    });
+    }
+}
+void EventLoop::RunAfter(double delay,Func&& cb)
+{
+    if(IsInLoopThread())
+    {
+        wheel_.RunAfter(delay,cb);
+    }
+    else
+    {
+        RunInLoop([this,delay,cb]()
+    {
+        wheel_.RunAfter(delay,cb);
+    });
+    }
+}
+void EventLoop::RunEvery(double interval,const Func& cb)
+{
+    if(IsInLoopThread())
+    {
+        wheel_.RunEvery(interval,cb);
+    }
+    else
+    {
+        RunInLoop([this,interval,cb]()
+    {
+        wheel_.RunEvery(interval,cb);
+    });
+    }
+}
+void EventLoop::RunEvery(double interval,Func&& cb)
+{
+    if(IsInLoopThread())
+    {
+        wheel_.RunEvery(interval,cb);
+    }
+    else
+    {
+    RunInLoop([this,interval,cb]()
+    {
+        wheel_.RunEvery(interval,cb);
+    });
+    }
 }

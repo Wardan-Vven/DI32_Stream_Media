@@ -1,6 +1,7 @@
 #pragma once
 #include<string>
 #include<memory>
+#include<sys/epoll.h>
 namespace tmms
 {
     namespace network
@@ -12,7 +13,7 @@ namespace tmms
         {
             friend class EventLoop;
             public:
-                Event();
+                Event(EventLoop *loop);
                 Event(EventLoop *loop,int fd);
                 ~Event();
                 virtual void OnRead(){};
@@ -22,12 +23,12 @@ namespace tmms
                 bool EnableWriting(bool enbale);
                 bool EnableReading(bool enbale);
                 int Fd()const;
-            private:
+            protected:
                 EventLoop* loop_{nullptr};
                 int fd_{-1};
                 int event_;
                 
-        }
+        };
 
 
 

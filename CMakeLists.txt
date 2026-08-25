@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 project(tmms)
 set(CMAKE_INSTALL_PREFIX ../bin)
+option(MODULE_TEST " «∑Ò≤‚ ‘" ON)
 
 include(ExternalProject)
 ExternalProject_Add(jsoncpp

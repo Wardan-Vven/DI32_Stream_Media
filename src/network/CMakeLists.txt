@@ -5,6 +5,12 @@ add_library(network SHARED
     net/PipeEvent.cpp
     net/EventLoopThreadPool.cpp
     net/TimingWheel.cpp
+    net/Acceptor.cpp
+
+    base/InetAddress.cpp
+    base/SocketOpt.cpp
+    net/Connection.cpp
+    net/TcpConnection.cpp
 )
 target_include_directories(network 
     PUBLIC 

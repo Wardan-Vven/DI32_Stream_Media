@@ -15,7 +15,7 @@ namespace tmms
             public:
                 Event(EventLoop *loop);
                 Event(EventLoop *loop,int fd);
-                ~Event();
+                virtual ~Event();
                 virtual void OnRead(){};
                 virtual void OnWrite(){};
                 virtual void OnClose(){};

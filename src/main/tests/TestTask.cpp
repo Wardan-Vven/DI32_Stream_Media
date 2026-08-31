@@ -37,6 +37,7 @@ void TestEventLoopThread()
         }
     }
 }
+
 void TestEventLoopThreadPool()
 {
     EventLoopThreadPool pool(2,0,2);
@@ -80,6 +81,6 @@ int main(int agrc,char** argv)
     while(1)
     {
         std::this_thread::sleep_for(std::chrono::seconds(1));
-        std::cout<<"active!!"<<std::endl;
+        
     }
 }

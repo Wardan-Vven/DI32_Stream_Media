@@ -61,11 +61,12 @@ namespace tmms
                 void Active();
                 void Deactive();
                 virtual void ForceClose()=0;
+            protected:
+                InetAddress local_addr_;
+                InetAddress peer_addr_;
             private:
                 std::unordered_map<int,ContextPtr> Contexts_;
                 ActiveCallback active_cb_;
-                InetAddress local_addr_;
-                InetAddress peer_addr_;
                 std::atomic<bool> active_{false};
 
         };

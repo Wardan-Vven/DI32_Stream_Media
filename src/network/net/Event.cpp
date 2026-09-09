@@ -18,13 +18,16 @@ Event::Event(EventLoop *loop,int fd)
 
 Event::~Event()
 {
-    if(fd_>0)
+    Close();
+}
+void Event::Close()
+{
+     if(fd_>0)
     {
         ::close(fd_);
         fd_=-1;
     }
 }
-
 bool Event::EnableWriting(bool enbale)
 {
  return loop_->EnableEventWriting(shared_from_this(),enbale);

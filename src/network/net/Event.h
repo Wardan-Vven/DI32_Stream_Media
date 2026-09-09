@@ -23,6 +23,7 @@ namespace tmms
                 bool EnableWriting(bool enbale);
                 bool EnableReading(bool enbale);
                 int Fd()const;
+                void Close();
             protected:
                 EventLoop* loop_{nullptr};
                 int fd_{-1};

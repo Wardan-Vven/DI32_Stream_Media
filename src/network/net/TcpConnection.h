@@ -1,10 +1,12 @@
 #pragma once 
 #include"Connection.h"
 #include"network/base/InetAddress.h"
+#include"network/base/MsgBuffer.h"
 
 #include<functional>
 #include<memory>
-
+#include<list>
+#include<sys/uio.h>
 namespace tmms
 {
     namespace network
@@ -12,6 +14,23 @@ namespace tmms
         class TcpConnection;
         using TcpConnectionPtr=std::shared_ptr<TcpConnection>;
         using CloseConnectionCallback=std::function<void(const TcpConnectionPtr&)>;
+        using MessageCallback=std::function<void(const TcpConnectionPtr&,MsgBuffer&)>;
+        using WriteCompleteCallback=std::function<void(const TcpConnectionPtr&)>;
+        using TimeoutCallback=std::function<void(const TcpConnectionPtr&)>;
+
+
+        struct BufferNode
+        {
+            BufferNode(void* buf,size_t s)
+            :addr(buf),size(s)
+            {}
+            void *addr{nullptr};
+            size_t size{0};
+        };
+        using BufferNodePtr=std::shared_ptr<BufferNode>;
+
+        struct TimeoutEntry;
+
         class TcpConnection:public Connection
         {
             public:
@@ -20,12 +39,60 @@ namespace tmms
                             const InetAddress &localAddr,
                             const InetAddress &PeerAddr);
                 ~TcpConnection();
-                void SetCloseCallback(CloseConnectionCallback cb);
+                void SetCloseCallback(const CloseConnectionCallback &cb);
+                void SetCloseCallback(CloseConnectionCallback &&cb);
+                void SetRecvMsgCallback(const MessageCallback& cb);
+                void SetRecvMsgCallback(MessageCallback&& cb);
+                void SetWriteCompleteCallback(const WriteCompleteCallback& cb);
+                void SetWriteCompleteCallback(WriteCompleteCallback&& cb);
+                void SetTimeoutCallback(int timeout,const TimeoutCallback& cb);
+                void SetTimeoutCallback(int timeout,TimeoutCallback&& cb);
+
                 void OnClose()override;
                 void ForceClose()override;
+                void OnRead()override;
+                void OnError(const std::string &msg)override;
+                void OnWrite()override;
+                void OnTimeout();
+
+                void Send(std::list<BufferNodePtr>&list);
+                void Send(const char *buf,size_t size);
+                
+                void EnableCheckIdleTimeout(int32_t max_time);
             private:
+                void SendInLoop(std::list<BufferNodePtr>&list);
+                void SendInLoop(const char* buf,size_t size);
+
+                void ExtendLife();
+
                 bool closed_{false};
                 CloseConnectionCallback close_cb_;
+                MsgBuffer message_buff_;
+                MessageCallback message_cb_;
+                WriteCompleteCallback write_complete_cb_;
+                
+                std::vector<struct iovec> io_vec_list_;
+                std::weak_ptr<TimeoutEntry> timeout_entry_;
+                int32_t max_idle_time_{30};
+
+        };
+         struct TimeoutEntry
+        {
+        public:
+            TimeoutEntry(const TcpConnectionPtr& c)
+            :conn(c)
+            {
+
+            }
+            ~TimeoutEntry()
+            {
+                auto c=conn.lock();
+                if(c)
+                {
+                    c->OnTimeout();
+                }
+            }
+            std::weak_ptr<TcpConnection> conn;
 
         };
     }

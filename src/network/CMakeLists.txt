@@ -12,6 +12,7 @@ add_library(network SHARED
     net/Connection.cpp
     net/TcpConnection.cpp
     base/MsgBuffer.cpp
+    TcpClient.cpp
 )
 target_include_directories(network 
     PUBLIC 

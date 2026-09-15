@@ -31,10 +31,13 @@ void TcpConnection::OnClose()
     loop_->AsserInLoopThread();
     if(!closed_)
     {
-        close_cb_(std::dynamic_pointer_cast<TcpConnection>(shared_from_this()));
+        closed_=true;
+        if(close_cb_)
+        {
+            close_cb_(std::dynamic_pointer_cast<TcpConnection>(shared_from_this()));
+        }
+        Event::Close();
     }
-    closed_=true;
-    Event::Close();
 }
 
 void TcpConnection::ForceClose()

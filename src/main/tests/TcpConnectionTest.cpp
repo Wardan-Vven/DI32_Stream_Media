@@ -22,7 +22,7 @@ int main(int argc,char** argv)
         InetAddress server("192.168.31.176:34444");
         auto acceptor=std::make_shared<Acceptor>(loop,server);
         acceptor->SetAcceptCallback([&loop,&server,&list](int fd,const InetAddress &addr)
-        {
+    {
         std::cout<<"host:"<<addr.ToIpPort()<<std::endl;
         TcpConnectionPtr connection=std::make_shared<TcpConnection>(loop,fd,server,addr);
         connection->SetRecvMsgCallback([](const TcpConnectionPtr& con,MsgBuffer &buf)
@@ -30,10 +30,6 @@ int main(int argc,char** argv)
         std::cout<<"recv msg:"<<buf.peek()<<std::endl;
         buf.retrieveAll();
         con->Send(http_response,strlen(http_response));
-        });
-        connection->SetCloseCallback([](const TcpConnectionPtr& con)
-        {
-            
         });
         connection->SetWriteCompleteCallback([&loop](const TcpConnectionPtr& con)
         {
@@ -44,7 +40,7 @@ int main(int argc,char** argv)
         //connection->EnableCheckIdleTimeout(3);
         list.push_back(connection);
         loop->AddEvent(connection);
-        });
+    });
     acceptor->Start();
     while (1)
     {

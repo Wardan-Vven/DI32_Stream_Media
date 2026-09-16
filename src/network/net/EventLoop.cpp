@@ -114,7 +114,7 @@ void  EventLoop::AddEvent(const EventPtr &event)
 void  EventLoop::DelEvent(const EventPtr &event)
 {
   auto iter=events_.find(event->Fd());
-    if(iter!=events_.end())
+    if(iter==events_.end())
     {
         return;
     }

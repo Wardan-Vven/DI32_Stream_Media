@@ -14,6 +14,9 @@ add_library(network SHARED
     base/MsgBuffer.cpp
     TcpClient.cpp
     Tcpserver.cpp
+    DnsService.cpp
+    net/UdpSocket.cpp
+    UdpClient.cpp
 )
 target_include_directories(network 
     PUBLIC 

@@ -48,8 +48,8 @@ int main(int argc,char** argv)
         {
             if(connected)
             {
+                std::cout<<"has connected sending msg"<<std::endl;
                 con->Send(http_request,strlen(http_request));
-                NETWORK_TRACE<<"has send msg";
             }
         });
 

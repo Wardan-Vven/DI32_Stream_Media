@@ -34,6 +34,7 @@ void TcpClient::ConnectInLoop()
  EnableWriting(true); 
  SocketOpt opt(fd_);
  auto ret=opt.Connect(server_addr_);
+ NETWORK_ERROR<<"Connected finish.ret:"<<ret<<"sock:"<<fd_;
  if(ret==0)
  {
     UpdateConnectionStatus();
@@ -42,9 +43,12 @@ void TcpClient::ConnectInLoop()
  else if(ret==-1)
  {
     if(errno!=EINPROGRESS)
-    NETWORK_ERROR<<"connect to server:"<<server_addr_.ToIpPort()<<"error:"<<errno;
-    OnClose();
-    return;
+    {
+        NETWORK_ERROR<<"connect to server:"<<server_addr_.ToIpPort()<<"error:"<<errno;
+        OnClose();
+        return;
+    }
+    
  }
 }
 void TcpClient::SetConnectCallback(const ConnectionCallback &cb)
@@ -92,7 +96,7 @@ void TcpClient::OnRead()
 }
 void TcpClient::OnWrite()
 {
-        if(status_==kTcpConStatusConnecting)
+    if(status_==kTcpConStatusConnecting)
     {
         if(CheckError())
         {

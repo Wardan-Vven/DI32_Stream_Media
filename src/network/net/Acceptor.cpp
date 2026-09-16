@@ -59,13 +59,12 @@ void Acceptor::Open()
         delete socket_opt_;
         socket_opt_=nullptr;
     }
-    loop_->AddEvent(std::dynamic_pointer_cast<Acceptor>(shared_from_this()));
     socket_opt_=new SocketOpt(fd_);
     socket_opt_->SetReusePort(true);
     socket_opt_->SetReuserAddr(true);
     socket_opt_->BindAddress(addr_);
     socket_opt_->Listen();
-
+    loop_->AddEvent(std::dynamic_pointer_cast<Acceptor>(shared_from_this()));
 }
 
 void Acceptor::Start()

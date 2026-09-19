@@ -17,6 +17,7 @@ add_library(network SHARED
     DnsService.cpp
     net/UdpSocket.cpp
     UdpClient.cpp
+    UdpServer.cpp
 )
 target_include_directories(network 
     PUBLIC 

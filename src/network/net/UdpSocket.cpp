@@ -207,7 +207,7 @@ void UdpSocket::SendInLoop(const char *buf,size_t size,struct sockaddr *saddr,so
         return;
     }
  }
- auto node=std::make_shared<UdpBufferNode>(buf,size,saddr,len);
+ auto node=std::make_shared<UdpBufferNode>((void*)buf,size,saddr,len);
  buffer_list_.emplace_back(node);
 }
 void UdpSocket::Send(std::list<UdpBufferNodePtr>&list)

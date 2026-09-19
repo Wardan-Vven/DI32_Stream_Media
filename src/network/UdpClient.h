@@ -5,7 +5,7 @@ namespace tmms
 {
     namespace network
     {
-        using ConnectionCallback=std::function<void(const UdpSocket&,bool)>;
+        using ConnectionCallback=std::function<void(const UdpSocketPtr&,bool)>;
         class UdpClient:public UdpSocket
         {
         public:
@@ -15,8 +15,8 @@ namespace tmms
             
             
             void Connect();
-            void SetConnectionCallback(const ConnectionCallback &cb);
-            void SetConnectionCallback(ConnectionCallback &&cb);
+            void SetConnectedCallback(const ConnectionCallback &cb);
+            void SetConnectedCallback(ConnectionCallback &&cb);
             void ConnectInLoop();
             void Send(std::list<BufferNodePtr>&list);
             void Send(const char* buf,size_t size);
@@ -25,7 +25,8 @@ namespace tmms
             bool connected_{false};
             InetAddress server_addr_;
             ConnectionCallback connected_cb_;
-        
+            struct sockaddr_in6 sock_addr_;
+            socklen_t sock_len_{sizeof(struct sockaddr_in6 )};
         };
     }
 }

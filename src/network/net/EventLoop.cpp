@@ -198,7 +198,7 @@ void EventLoop::RunInLoop(const Func &f)
     {
         std::lock_guard<std::mutex> lk(lock_);
         functions_.push(f);
-        WakeUp();
+        //WakeUp();
     }
     
 }
@@ -212,7 +212,7 @@ void EventLoop::RunInLoop(Func &&f)
     {
         std::lock_guard<std::mutex> lk(lock_);
         functions_.push(std::move(f));
-        WakeUp();
+        //WakeUp();
     }
     
 }

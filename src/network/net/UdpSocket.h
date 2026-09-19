@@ -70,8 +70,9 @@ namespace tmms
             bool closed_{false};
             int32_t max_idle_time_{30};
             std::weak_ptr<struct UdpTimeoutEntry> timeout_entry_;
-            MsgBuffer message_buff_;
             int32_t message_buffer_size_{66535};
+            MsgBuffer message_buff_;
+            
             UdpSocketMessageCallback message_cb_;
             UdpSocketWriteCompleteCallback write_complete_cb_;
             UdpSocketCloseConnectionCallback close_cb_;

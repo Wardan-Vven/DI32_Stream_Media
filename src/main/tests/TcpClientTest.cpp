@@ -48,7 +48,8 @@ int main(int argc,char** argv)
         {
             if(connected)
             {
-                std::cout<<"has connected sending msg"<<std::endl;
+                auto size=strlen(http_request);
+                con->Send((const char*)&size,sizeof(size));
                 con->Send(http_request,strlen(http_request));
             }
         });

@@ -18,6 +18,7 @@ add_library(network SHARED
     net/UdpSocket.cpp
     UdpClient.cpp
     UdpServer.cpp
+    TestContext.h
 )
 target_include_directories(network 
     PUBLIC 

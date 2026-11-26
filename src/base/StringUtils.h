@@ -15,6 +15,8 @@ namespace tmms
                 static std::string FileName(const std::string &path);
                 static std::string Extension(const std::string &path);
                 static std::vector<std::string> SplitString(const std::string &s,const std::string &delimiter);
+                static std::vector<std::string> SplitStringFSM(const std::string &s,const char &delimiter);
+
 
 
         };

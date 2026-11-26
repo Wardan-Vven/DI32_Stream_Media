@@ -1,5 +1,5 @@
 if(MODULE_TEST)
-    set(SRC ./tests/UdpClientTest.cpp)
+    set(SRC ./tests/StringUtilsTest.cpp)
     get_filename_component(TEST_NAME ${SRC} NAME_WE)
     add_executable(${TEST_NAME} ${SRC})
     add_dependencies(base jsoncpp)

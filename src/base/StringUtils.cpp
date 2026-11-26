@@ -106,3 +106,44 @@ std::vector<std::string>  StringUtils::SplitString(const std::string &s,const st
     }
     return result;
 }
+std::vector<std::string> StringUtils::SplitStringFSM(const std::string &s,const char &delimiter)
+{
+    enum
+    {
+        kStateInit=0,
+        kStateNormal=1,
+        kStateDelimiter=2,
+        kStateEnd=3,
+    };
+  
+    std::vector<std::string> result;
+    int stage=kStateInit;
+    std::string tmp;
+    stage=kStateNormal;
+    for(int pos=0;pos<s.size();)
+    {
+        if(stage==kStateNormal)
+        {
+            if(s.at(pos)==delimiter)
+            {
+                stage=kStateDelimiter;
+                continue;
+            }
+            tmp.push_back(s.at(pos));
+            pos++;
+        }
+        else if(stage==kStateDelimiter)
+        {
+            result.push_back(tmp);
+            tmp.clear();
+            stage=kStateNormal;
+            pos++;
+        }
+
+    }
+    if(!tmp.empty())
+    {
+        result.push_back(tmp);
+    }
+    return result;
+}
